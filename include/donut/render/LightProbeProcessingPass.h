@@ -89,12 +89,16 @@ namespace donut::render
 
 
     public:
+        // One filter draw and two blits write constants for each specular mip.
+        static constexpr uint32_t c_SpecularMapConstantBufferWrites = 3;
+
         LightProbeProcessingPass(
             nvrhi::IDevice* device,
             std::shared_ptr<engine::ShaderFactory> shaderFactory,
             std::shared_ptr<engine::CommonRenderPasses> commonPasses,
             uint32_t intermediateTextureSize = 1024,
-            nvrhi::Format intermediateTextureFormat = nvrhi::Format::RGBA16_FLOAT
+            nvrhi::Format intermediateTextureFormat = nvrhi::Format::RGBA16_FLOAT,
+            uint32_t constantBufferVersions = 64
         );
 
         void BlitCubemap(

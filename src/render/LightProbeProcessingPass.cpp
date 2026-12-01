@@ -63,7 +63,8 @@ LightProbeProcessingPass::LightProbeProcessingPass(
     std::shared_ptr<ShaderFactory> shaderFactory,
     std::shared_ptr<CommonRenderPasses> commonPasses,
     uint32_t intermediateTextureSize,
-    nvrhi::Format intermediateTextureFormat)
+    nvrhi::Format intermediateTextureFormat,
+    uint32_t constantBufferVersions)
     : m_Device(device)
     , m_IntermediateTextureSize(intermediateTextureSize)
     , m_CommonPasses(commonPasses)
@@ -88,7 +89,7 @@ LightProbeProcessingPass::LightProbeProcessingPass(
     constantBufferDesc.debugName = "LightProbeProcessingConstants";
     constantBufferDesc.isConstantBuffer = true;
     constantBufferDesc.isVolatile = true;
-    constantBufferDesc.maxVersions = 64;
+    constantBufferDesc.maxVersions = constantBufferVersions;
     m_LightProbeCB = device->createBuffer(constantBufferDesc);
 
     assert(intermediateTextureSize > 0);
