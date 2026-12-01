@@ -86,6 +86,9 @@ namespace donut::render
             dm::float3 ambientColorTop = 0.f;
             dm::float3 ambientColorBottom = 0.f;
 
+            // The producer has already layered base and coat rectangle specular by view Fresnel.
+            bool areaSpecularIncludesClearcoat = false;
+
             // Fills the GBuffer-related textures (depth, normals, etc.) from the provided structure.
             void SetGBuffer(const GBufferRenderTargets& targets);
         };
