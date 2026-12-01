@@ -253,27 +253,31 @@ bool SpotLight::SetProperty(const std::string& name, const dm::float4& value)
     return Light::SetProperty(name, value);
 }
 
-dm::float3 RectLight::GetWorldHalfU() const
+dm::float3 PlanarAreaLight::GetWorldHalfU() const
 {
     const auto node = GetNode();
     return node ? dm::float3(node->GetLocalToWorldTransform().transformVector(dm::double3(halfU))) : halfU;
 }
-dm::float3 RectLight::GetWorldHalfV() const
+dm::float3 PlanarAreaLight::GetWorldHalfV() const
 {
     const auto node = GetNode();
     return node ? dm::float3(node->GetLocalToWorldTransform().transformVector(dm::double3(halfV))) : halfV;
 }
-std::shared_ptr<SceneGraphLeaf> RectLight::Clone()
+std::shared_ptr<SceneGraphLeaf> PlanarAreaLight::Clone()
 {
-    auto result = std::make_shared<RectLight>();
+    std::shared_ptr<PlanarAreaLight> result;
+    if (GetLightType() == LightType_Disk)
+        result = std::make_shared<DiskLight>();
+    else
+        result = std::make_shared<RectLight>();
     result->color = color; result->radiance = radiance;
     result->halfU = halfU; result->halfV = halfV;
     return result;
 }
-void RectLight::FillLightConstants(LightConstants& constants) const
+void PlanarAreaLight::FillLightConstants(LightConstants& constants) const
 {
     Light::FillLightConstants(constants);
-    constants.lightType = LightType_Rect;
+    constants.lightType = GetLightType();
     constants.position = dm::float3(GetPosition());
     constants.intensity = radiance;
 }

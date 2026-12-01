@@ -1140,6 +1140,8 @@ std::shared_ptr<SceneGraphLeaf> SceneTypeFactory::CreateLeaf(const std::string& 
     {
         return std::make_shared<DirectionalLight>();
     }
+    if (type == "DiskLight")
+        return std::make_shared<DiskLight>();
     if (type == "RectLight")
         return std::make_shared<RectLight>();
     if (type == "PointLight")

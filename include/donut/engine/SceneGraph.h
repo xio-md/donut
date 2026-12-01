@@ -248,7 +248,7 @@ namespace donut::engine
     };
     
     // One-sided Lambertian area emitter, local half edges transformed with its node.
-    class RectLight : public Light
+    class PlanarAreaLight : public Light
     {
     public:
         float radiance = 1.f;
@@ -257,8 +257,19 @@ namespace donut::engine
         dm::float3 GetWorldHalfU() const;
         dm::float3 GetWorldHalfV() const;
         [[nodiscard]] std::shared_ptr<SceneGraphLeaf> Clone() override;
-        [[nodiscard]] int GetLightType() const override { return LightType_Rect; }
         void FillLightConstants(LightConstants& constants) const override;
+    };
+
+    class RectLight : public PlanarAreaLight
+    {
+    public:
+        [[nodiscard]] int GetLightType() const override { return LightType_Rect; }
+    };
+
+    class DiskLight : public PlanarAreaLight
+    {
+    public:
+        [[nodiscard]] int GetLightType() const override { return LightType_Disk; }
     };
 
     class SceneGraphNode final : public std::enable_shared_from_this<SceneGraphNode>

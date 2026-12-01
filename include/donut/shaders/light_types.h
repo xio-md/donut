@@ -29,12 +29,14 @@ constexpr int LightType_Directional = 1;
 constexpr int LightType_Spot = 2;
 constexpr int LightType_Point = 3;
 constexpr int LightType_Rect = 4;
+constexpr int LightType_Disk = 5;
 #else
 static const int LightType_None = 0;
 static const int LightType_Directional = 1;
 static const int LightType_Spot = 2;
 static const int LightType_Point = 3;
 static const int LightType_Rect = 4;
+static const int LightType_Disk = 5;
 #endif
 
 #endif // LIGHT_CB_H

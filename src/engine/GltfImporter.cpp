@@ -1899,19 +1899,25 @@ bool GltfImporter::Load(
             Json::Value value;
             std::istringstream input(ext.data);
             input >> value;
-            if (value["version"].asInt() != 1 || value["type"].asString() != "rect")
+            const int version = value["version"].asInt();
+            const auto shape = value["type"].asString();
+            std::shared_ptr<PlanarAreaLight> area;
+            if (version == 1 && shape == "rect")
+                area = std::make_shared<RectLight>();
+            else if (version == 2 && shape == "disk")
+                area = std::make_shared<DiskLight>();
+            else
                 throw std::runtime_error("Unsupported FLORA_lights_area schema");
-            auto rect = std::make_shared<RectLight>();
-            rect->radiance = value["radiance"].asFloat();
+            area->radiance = value["radiance"].asFloat();
             for (int axis = 0; axis < 3; ++axis)
             {
-                rect->color[axis] = value["color"][axis].asFloat();
-                rect->halfU[axis] = value["halfU"][axis].asFloat();
-                rect->halfV[axis] = value["halfV"][axis].asFloat();
+                area->color[axis] = value["color"][axis].asFloat();
+                area->halfU[axis] = value["halfU"][axis].asFloat();
+                area->halfV[axis] = value["halfV"][axis].asFloat();
             }
             if (dst->GetLeaf())
                 throw std::runtime_error("Area-light nodes must not also carry meshes or punctual lights");
-            dst->SetLeaf(rect);
+            dst->SetLeaf(area);
         }
 
         if (src->children_count)
